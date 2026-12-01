@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="bn" style="color-scheme: dark;"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>বাছাই – আপনার পছন্দের সবকিছু, সেরা দামে</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&amp;family=Noto+Serif+Bengali:wght@700;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8fb;--sf:#fff;--ink:#14213d;--mu:#5b6478;--ln:#dde3ee;--br:#1b1f6b;--bi:#fff;--ac:#f2a900;--ai:#2a1d00;--so:#e8eefc;--gd:#18794e;--rd:#c0392b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1222;--sf:#171c33;--ink:#eef1fa;--mu:#a3adc7;--ln:#2a3150;--br:#7f8cff;--bi:#0e1222;--so:#1e2545;--gd:#4ad295;--rd:#ff7b6b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1222;--sf:#171c33;--ink:#eef1fa;--mu:#a3adc7;--ln:#2a3150;--br:#7f8cff;--bi:#0e1222;--so:#1e2545;--gd:#4ad295;--rd:#ff7b6b;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font:17px/1.7 'Hind Siliguri',system-ui,sans-serif}
+h1,h2,h3{font-family:'Noto Serif Bengali','Hind Siliguri',serif;line-height:1.35}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--sf);border-bottom:1px solid var(--ln)}
+.bar{display:flex;align-items:center;gap:14px;height:64px}
+.logo{font:800 25px 'Noto Serif Bengali',serif;color:var(--br);display:flex;align-items:center;gap:8px}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--br);color:var(--bi);display:grid;place-items:center;font-style:normal;font-size:17px}
+nav{display:flex;gap:20px;margin-left:auto;font-weight:500}
+nav a:hover{color:var(--br)}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:600;padding:9px 18px;border-radius:10px;background:var(--ac);color:var(--ai);text-align:center}
+.btn.alt{background:var(--so);color:var(--br)}.btn.dn{background:var(--rd);color:#fff}.btn.sm{padding:3px 12px;font-size:15px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.ib{border:1px solid var(--ln);background:none;color:var(--ink);border-radius:10px;width:40px;height:40px;cursor:pointer;font-size:18px}
+@media(max-width:760px){nav{display:none}.ib:first-of-type{margin-left:auto}}
+#ann{background:var(--ac);color:var(--ai);text-align:center;padding:6px 16px;font-weight:600;font-size:15px}
+.hero{background:var(--br);color:var(--bi);padding:56px 0 64px}
+.hero h1{font-size:clamp(28px,5vw,48px);font-weight:800;max-width:16em}
+.hero p{margin:14px 0 24px;font-size:19px;max-width:34em;opacity:.92}
+.search{display:flex;background:#fff;border-radius:12px;padding:6px;max-width:520px}
+.search input{flex:1;border:0;font:inherit;padding:8px 14px;background:transparent;color:#14213d;min-width:0}
+section{padding:48px 0}
+.sh{margin-bottom:22px}.sh h2{font-size:clamp(23px,3.4vw,32px)}.sh p{color:var(--mu)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:28px}
+.tile{border:1px solid var(--ln);background:var(--sf);color:var(--ink);border-radius:16px;padding:16px 10px;cursor:pointer;font:inherit;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tile span{font-size:34px;line-height:1.3}
+.tile[aria-pressed="true"]{background:var(--br);color:var(--bi);border-color:var(--br)}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:22px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{height:190px;display:grid;place-items:center;font-size:64px;position:relative;background:var(--so)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:12px;left:12px;background:var(--ac);color:var(--ai);font-size:13px;font-weight:600;padding:1px 10px;border-radius:99px}
+.off{position:absolute;top:12px;right:12px;background:var(--gd);color:#fff;font-size:13px;font-weight:600;padding:1px 10px;border-radius:99px}
+.cb{padding:16px;display:flex;flex-direction:column;gap:7px;flex:1}
+.cat{color:var(--mu);font-size:14px}.card h3{font-size:18px}
+.card ul{padding-left:18px;color:var(--mu);font-size:15px}
+.price{margin-top:auto;font-size:22px;font-weight:700}.price s{font-size:15px;color:var(--mu);font-weight:400;margin-left:6px}
+.empty{display:none;padding:36px;text-align:center;color:var(--mu);border:1px dashed var(--ln);border-radius:16px}
+.alt-bg{background:var(--so)}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.box{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:22px}
+.box h3{font-size:18px;margin-bottom:4px}.box p{color:var(--mu);font-size:16px}.ic{font-size:28px}
+details{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}details p{margin-top:6px;color:var(--mu)}
+.discl{background:var(--sf);border-left:4px solid var(--ac);padding:12px 16px;border-radius:8px;color:var(--mu);font-size:15px;margin-top:20px}
+footer{background:var(--sf);border-top:1px solid var(--ln);padding:36px 0 24px}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:24px}
+@media(max-width:700px){.fg{grid-template-columns:1fr}}
+footer a{display:block;color:var(--mu)}footer a:hover{color:var(--br)}
+.copy{margin-top:22px;padding-top:16px;border-top:1px solid var(--ln);color:var(--mu);font-size:14px}
+#wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#25d366;color:#fff;font-weight:600;padding:10px 18px;border-radius:99px;z-index:15;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+/* অ্যাডমিন */
+.aonly{display:inline-block!important}
+#panel{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:none;padding:env(safe-area-inset-top,0px) 0 0}
+#panel.open{display:block}
+.pin{background:var(--bg);max-width:900px;height:100%;margin:0 auto;display:flex;flex-direction:column}
+.ph{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--sf);border-bottom:1px solid var(--ln);flex-wrap:wrap}
+.ph h2{font-size:19px;margin-right:auto}
+.tabs{display:flex;gap:6px;padding:10px 16px;background:var(--sf);border-bottom:1px solid var(--ln)}
+.tab{border:0;background:none;color:var(--ink);font:inherit;font-weight:600;padding:6px 14px;border-radius:8px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--br);color:var(--bi)}
+.pb{flex:1;overflow:auto;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.fm{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.fm label{font-size:14px;color:var(--mu);display:flex;flex-direction:column;gap:2px}.fm .w{grid-column:1/-1}
+@media(max-width:600px){.fm{grid-template-columns:1fr}}
+.in{padding:9px 12px;border:1px solid var(--ln);border-radius:10px;font:inherit;background:var(--sf);color:var(--ink);width:100%}
+.row{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;margin-bottom:8px}
+.row b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row small{color:var(--mu)}
+.row img{width:42px;height:42px;object-fit:cover;border-radius:8px}
+#msg{font-size:14px;color:var(--mu)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;z-index:60;display:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="admin">
+<div id="ann" style="display: block;">🎉 আজকের কম্বো অফারে বিশেষ ছাড়!</div>
+<header><div class="wrap bar">
+  <a class="logo" href="#top"><i id="lg">ব</i><span id="sn">বাছাই</span></a>
+  <nav><a href="#products">প্রোডাক্ট</a><a href="#why">কেন আমরা</a><a href="#faq">প্রশ্নোত্তর</a><a href="#contact">যোগাযোগ</a></nav>
+  <button class="ib" id="theme" aria-label="থিম পরিবর্তন">◐</button>
+  <button class="btn aonly" id="open">⚙ অ্যাডমিন</button>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <h1 id="h1">পোশাক, ইলেকট্রনিক্স ও কম্বো অফার এক জায়গায়</h1><p id="hp">ছেলে, মেয়ে ও বাচ্চাদের পোশাক থেকে গ্যাজেট, সবই বাছাই করা সেরা দামে।</p>
+  <form class="search" id="sf" role="search"><input id="q" type="search" placeholder="প্রোডাক্টের নাম লিখুন" aria-label="খুঁজুন"><button class="btn" type="submit">খুঁজুন</button></form>
+</div></div>
+
+<section id="products"><div class="wrap">
+  <div class="sh"><h2>ক্যাটাগরি অনুযায়ী কিনুন</h2><p>পছন্দের ক্যাটাগরি বেছে নিন।</p></div>
+  <div class="tiles" id="tiles" data-r=""></div>
+  <div class="products" id="grid" data-r=""></div>
+  <div class="empty" id="empty" style="display: none;">কোনো প্রোডাক্ট পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন বা “সব” বেছে নিন।</div>
+</div></section>
+
+<section id="why" class="alt-bg"><div class="wrap">
+  <div class="sh"><h2>কেন আমাদের থেকে কিনবেন</h2></div>
+  <div class="g3">
+    <div class="box"><div class="ic">🛡️</div><h3>বাছাই করা মান</h3><p>শুধু ভালো রিভিউ পাওয়া প্রোডাক্ট রাখি।</p></div>
+    <div class="box"><div class="ic">💸</div><h3>সেরা দাম ও কম্বো</h3><p>ছাড় ও কম্বো অফার নিয়মিত আপডেট হয়।</p></div>
+    <div class="box"><div class="ic">🚚</div><h3>বিশ্বস্ত স্টোর</h3><p>কেনাকাটা ও ডেলিভারি হয় নামী স্টোরের মাধ্যমে।</p></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap" style="max-width:820px">
+  <div class="sh"><h2>সাধারণ প্রশ্নোত্তর</h2></div>
+  <details><summary>এখান থেকে কিনলে কি দাম বেশি পড়বে?</summary><p>না। দাম একই থাকে। স্টোর আমাদের সামান্য কমিশন দেয়।</p></details>
+  <details><summary>আপনারা কি নিজে প্রোডাক্ট বিক্রি করেন?</summary><p>না। “অফার দেখুন” বাটনে চাপ দিলে সংশ্লিষ্ট স্টোরে নিয়ে যাওয়া হয়, কেনা ও ডেলিভারি সেখানেই হয়।</p></details>
+  <details><summary>দাম কি সবসময় একই থাকে?</summary><p>স্টোরে দাম বদলাতে পারে। কেনার আগে চূড়ান্ত দাম দেখে নিন।</p></details>
+  <div class="discl"><b>অ্যাফিলিয়েট ঘোষণা:</b> এই সাইটের কিছু লিংক অ্যাফিলিয়েট লিংক। এগুলোর মাধ্যমে কিনলে আমরা কমিশন পেতে পারি, আপনার কোনো বাড়তি খরচ হয় না।</div>
+</div></section>
+
+<section id="contact" class="alt-bg"><div class="wrap" style="max-width:640px;text-align:center">
+  <div class="sh"><h2>যোগাযোগ</h2><p id="ct">অর্ডার বা প্রশ্নের জন্য আমাদের সাথে যোগাযোগ করুন।</p></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fg">
+    <div><div class="logo"><i id="lg2">ব</i><span id="sn2">বাছাই</span></div><p style="color:var(--mu);font-size:15px;margin-top:6px" id="tg">আপনার পছন্দের সবকিছু, সেরা দামে</p></div>
+    <div><b>দ্রুত লিংক</b><a href="#products">প্রোডাক্ট</a><a href="#faq">প্রশ্নোত্তর</a><a href="#contact">যোগাযোগ</a></div>
+    <div><b>আইনি</b><a href="#">গোপনীয়তা নীতি</a><a href="#">শর্তাবলী</a></div>
+  </div>
+  <div class="copy">© ২০২৬ <span id="sn3">বাছাই</span>। সর্বস্বত্ব সংরক্ষিত। দাম ও তথ্য পরিবর্তনযোগ্য।</div>
+</div></footer>
+<a id="wa" href="#" target="_blank" rel="noopener" hidden="">💬 WhatsApp</a>
+
+<div id="panel" role="dialog" aria-label="অ্যাডমিন প্যানেল" class=""><div class="pin">
+  <div class="ph"><h2>অ্যাডমিন প্যানেল</h2><span id="msg">প্রকাশ হচ্ছে...</span>
+    <button class="btn" id="pub" disabled="">সাইটে প্রকাশ করুন</button><button class="btn alt" id="close">বন্ধ</button></div>
+  <div class="tabs" role="tablist"><button class="tab" data-t="p" aria-selected="true">প্রোডাক্ট</button><button class="tab" data-t="c" aria-selected="false">ক্যাটাগরি</button><button class="tab" data-t="s" aria-selected="false">সাইট সেটিংস</button></div>
+  <div class="pb">
+    <div id="tp">
+      <div class="fm" data-r2="">
+        <label class="w">প্রোডাক্টের নাম<input class="in" id="f_name"></label>
+        <label>ক্যাটাগরি<select class="in" id="f_cat"><option value="men">👔 ছেলেদের পোশাক</option><option value="women">👗 মেয়েদের পোশাক</option><option value="kids">🧸 বাচ্চাদের পোশাক</option><option value="elec">🎧 ইলেকট্রনিক্স</option><option value="combo">🎁 কম্বো অফার</option></select></label>
+        <label>ব্যাজ (যেমন: নতুন, হট ডিল)<input class="in" id="f_badge"></label>
+        <label>বর্তমান দাম (৳)<input class="in" id="f_price" type="number" min="0"></label>
+        <label>আগের দাম (৳)<input class="in" id="f_old" type="number" min="0"></label>
+        <label class="w">অ্যাফিলিয়েট লিংক (https:// দিয়ে শুরু)<input class="in" id="f_link" placeholder="https://..."></label>
+        <label class="w">ছবির লিংক বা আপলোড<input class="in" id="f_img" placeholder="https://... (ফাঁকা রাখলে আইকন দেখাবে)"></label>
+        <label class="w"><input type="file" id="f_file" accept="image/*" class="in"></label>
+        <label class="w">বৈশিষ্ট্য (কমা দিয়ে আলাদা করুন; কম্বোতে কী কী আছে লিখুন)<input class="in" id="f_feat"></label>
+        <label><span>সাইটে দেখাবে?</span><select class="in" id="f_show"><option value="1">হ্যাঁ</option><option value="0">না (লুকানো)</option></select></label>
+        <div style="display:flex;gap:8px;align-items:end"><button class="btn" id="psave">আপডেট করুন</button><button class="btn alt" id="pnew">নতুন ফর্ম</button></div>
+      </div>
+      <div id="plist"></div>
+    </div>
+    <div id="tc" hidden="">
+      <div class="fm"><label>আইকন (ইমোজি)<input class="in" id="c_icon" maxlength="4" value="🛍️"></label><label>ক্যাটাগরির নাম<input class="in" id="c_name"></label><button class="btn" id="cadd">ক্যাটাগরি যোগ করুন</button></div>
+      <div id="clist"></div>
+    </div>
+    <div id="ts" hidden="">
+      <div class="fm" id="sfm"></div>
+      <p style="color:var(--mu);font-size:15px">পরিবর্তনগুলো “সাইটে প্রকাশ করুন” চাপলে সবার জন্য লাইভ হবে।</p>
+    </div>
+  </div>
+</div></div>
+<div id="toast" role="status" style="display: none;">ছবি আপলোড হয়েছে</div>
+
+<script id="data" type="application/json">{"site":{"name":"বাছাই","tag":"আপনার পছন্দের সবকিছু, সেরা দামে","hero":"পোশাক, ইলেকট্রনিক্স ও কম্বো অফার এক জায়গায়","sub":"ছেলে, মেয়ে ও বাচ্চাদের পোশাক থেকে গ্যাজেট, সবই বাছাই করা সেরা দামে।","ann":"🎉 আজকের কম্বো অফারে বিশেষ ছাড়!","wa":"8801960801119","mail":"myhtanvir12@gmail.com","about":"অর্ডার বা প্রশ্নের জন্য আমাদের সাথে যোগাযোগ করুন।"},"cats":[{"id":"men","name":"ছেলেদের পোশাক","icon":"👔"},{"id":"women","name":"মেয়েদের পোশাক","icon":"👗"},{"id":"kids","name":"বাচ্চাদের পোশাক","icon":"🧸"},{"id":"elec","name":"ইলেকট্রনিক্স","icon":"🎧"},{"id":"combo","name":"কম্বো অফার","icon":"🎁"}],"prods":[{"id":"a1","name":"ক্লাসিক কটন পোলো শার্ট","cat":"men","price":690,"old":950,"img":"","feat":["১০০% কটন","M, L, XL সাইজ"],"badge":"নতুন","link":"","show":1},{"id":"a2","name":"স্লিম ফিট ডেনিম জিন্স","cat":"men","price":1490,"old":1990,"img":"","feat":["স্ট্রেচেবল ফেব্রিক","৩০–৩৬ সাইজ"],"badge":"","link":"","show":1},{"id":"a3","name":"ফ্লোরাল প্রিন্ট থ্রি-পিস","cat":"women","price":2250,"old":2990,"img":"","feat":["নরম লন ফেব্রিক","ওড়না সহ"],"badge":"জনপ্রিয়","link":"","show":1},{"id":"a4","name":"কটন কুর্তি","cat":"women","price":950,"old":1290,"img":"","feat":["আরামদায়ক","বিভিন্ন রং"],"badge":"","link":"","show":1},{"id":"a5","name":"বাচ্চাদের কার্টুন টি-শার্ট সেট","cat":"kids","price":780,"old":1050,"img":"","feat":["২টি টি-শার্ট","১–৭ বছর"],"badge":"হট ডিল","link":"","show":1},{"id":"a6","name":"বেবি সফট রোম্পার","cat":"kids","price":590,"old":790,"img":"","feat":["ত্বকবান্ধব কাপড়","০–২ বছর"],"badge":"","link":"","show":1},{"id":"a7","name":"নয়েজ-ক্যানসেলিং ইয়ারবাড","cat":"elec","price":2490,"old":3990,"img":"","feat":["৩০ ঘণ্টা ব্যাটারি","ব্লুটুথ ৫.৩"],"badge":"বেস্ট সেলার","link":"","show":1},{"id":"a8","name":"২০,০০০ mAh পাওয়ার ব্যাংক","cat":"elec","price":2150,"old":2800,"img":"","feat":["২২.৫W ফাস্ট চার্জ","ডুয়াল পোর্ট"],"badge":"","link":"","show":1},{"id":"a9","name":"ফ্যামিলি ফ্যাশন কম্বো","cat":"combo","price":3290,"old":4500,"img":"","feat":["১টি পোলো শার্ট","১টি কুর্তি","১টি বাচ্চাদের সেট"],"badge":"কম্বো","link":"","show":1},{"id":"a10","name":"গ্যাজেট কম্বো (ইয়ারবাড + পাওয়ার ব্যাংক)","cat":"combo","price":4290,"old":6790,"img":"","feat":["ইয়ারবাড","পاور ব্যাংক","এক সাথে বিশেষ ছাড়"],"badge":"সেরা ছাড়","link":"","show":1}]}</script>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var D=JSON.parse($("data").textContent),cur="all",admin=true,edit=null;
+var bn=function(n){return String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})};
+var money=function(n){return "৳"+bn(Number(n).toLocaleString("en-US"))};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function safe(u){u=String(u||"").trim();return /^https:\/\//.test(u)||/^\/_blob\//.test(u)?u:""}
+function catOf(id){return D.cats.filter(function(c){return c.id===id})[0]||{name:"",icon:"🛍️"}}
+function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display="none"},2600)}
+
+function renderSite(){
+  var s=D.site;
+  $("sn").textContent=$("sn2").textContent=$("sn3").textContent=s.name;
+  $("lg").textContent=$("lg2").textContent=(s.name||"ব").charAt(0);
+  $("h1").textContent=s.hero;$("hp").textContent=s.sub;$("tg").textContent=s.tag;
+  $("ann").textContent=s.ann;$("ann").style.display=s.ann?"block":"none";
+  var parts=[s.about];if(s.mail)parts.push("ইমেইল: "+s.mail);
+  $("ct").textContent=parts.join(" ");
+  var d=String(s.wa||"").replace(/\D/g,"");
+  $("wa").hidden=!d;if(d)$("wa").href="https://wa.me/"+d;
+  document.title=s.name+" – "+s.tag;
+}
+function renderTiles(){
+  var all=[{id:"all",name:"সব",icon:"✨"}].concat(D.cats);
+  $("tiles").innerHTML=all.map(function(c){return '<button class="tile" aria-pressed="'+(c.id===cur)+'" data-c="'+esc(c.id)+'"><span>'+esc(c.icon)+'</span>'+esc(c.name)+'</button>'}).join("");
+}
+function renderGrid(){
+  var k=$("q").value.trim().toLowerCase();
+  var list=D.prods.filter(function(p){return p.show&&(cur==="all"||p.cat===cur)&&(!k||p.name.toLowerCase().indexOf(k)>-1)});
+  $("grid").innerHTML=list.map(function(p){
+    var c=catOf(p.cat),im=safe(p.img),l=safe(p.link),pc=p.old>p.price?Math.round((p.old-p.price)/p.old*100):0;
+    return '<div class="card"><div class="thumb">'+(im?'<img src="'+esc(im)+'" alt="'+esc(p.name)+'" loading="lazy">':esc(c.icon))+(p.badge?'<span class="tag">'+esc(p.badge)+'</span>':'')+(pc?'<span class="off">'+bn(pc)+'% ছাড়</span>':'')+'</div><div class="cb"><div class="cat">'+esc(c.name)+'</div><h3>'+esc(p.name)+'</h3>'+(p.feat.length?'<ul>'+p.feat.map(function(f){return '<li>'+esc(f)+'</li>'}).join("")+'</ul>':'')+'<div class="price">'+money(p.price)+(p.old>p.price?'<s>'+money(p.old)+'</s>':'')+'</div>'+(l?'<a class="btn" href="'+esc(l)+'" target="_blank" rel="sponsored noopener">অফার দেখুন</a>':'<span class="btn alt" aria-disabled="true">শীঘ্রই আসছে</span>')+'</div></div>'
+  }).join("");
+  $("empty").style.display=list.length?"none":"block";
+}
+function renderAll(){renderSite();renderTiles();renderGrid();renderAdmin()}
+$("tiles").addEventListener("click",function(e){var b=e.target.closest(".tile");if(!b)return;cur=b.dataset.c;renderTiles();renderGrid()});
+$("q").addEventListener("input",renderGrid);
+$("sf").addEventListener("submit",function(e){e.preventDefault();renderGrid();$("products").scrollIntoView()});
+$("theme").addEventListener("click",function(){var r=document.documentElement,d=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"});
+
+function renderAdmin(){
+  $("f_cat").innerHTML=D.cats.map(function(c){return '<option value="'+esc(c.id)+'">'+esc(c.icon+" "+c.name)+'</option>'}).join("");
+  if(edit){var p=D.prods.filter(function(x){return x.id===edit})[0];if(p)$
